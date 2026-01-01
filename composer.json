@@ -1,0 +1,38 @@
+{
+  "name": "fidelo/backend",
+  "description": "Fidelo PHP Backend API",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "ext-pdo_pgsql": "*",
+    "ext-json": "*",
+    "vlucas/phpdotenv": "^5.5",
+    "phpmailer/phpmailer": "^6.8",
+    "firebase/php-jwt": "^6.8"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  },
+  "config": {
+    "disable-tls": true,
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
+  },
+  "scripts": {
+    "start": "php -S localhost:8000 -t public",
+    "test": "phpunit",
+    "db:setup": "psql postgresql://postgres:TryFidelo_mail@0@db.qkgltmibujmuvjtjlkae.supabase.co:5432/postgres < database/schema.sql"
+  },
+  "repositories": [{
+    "name": "packagist",
+    "type": "composer",
+    "url": "http://packagist.org"
+  }]
+}

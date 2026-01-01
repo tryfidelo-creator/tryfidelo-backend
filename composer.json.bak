@@ -1,0 +1,30 @@
+{
+    "name": "fidelo/backend",
+    "description": "Fidelo Marketplace Backend API",
+    "type": "project",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Fidelo Team",
+            "email": "team@fidelo.com"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "vlucas/phpdotenv": "^5.5",
+        "phpmailer/phpmailer": "^6.8",
+        "firebase/php-jwt": "^6.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "config": {
+        "disable-tls": true
+    },
+    "scripts": {
+        "start": "php -S localhost:8000 -t public",
+        "db:setup": "psql postgresql://postgres:TryFidelo_mail@0@db.qkgltmibujmuvjtjlkae.supabase.co:5432/postgres < database/schema.sql"
+    }
+}
